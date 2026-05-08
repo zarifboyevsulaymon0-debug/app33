@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foydali Valyuta Konvertori</title>
+    <style>
+        /* CSS qismi */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .converter-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 { color: #333; margin-bottom: 20px; }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label { display: block; margin-bottom: 5px; color: #666; font-size: 14px; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input:focus { border-color: #667eea; }
+
+        .result-area {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        #resultText {
+            font-size: 24px;
+            font-weight: bold;
+            color: #28a745;
+            margin: 10px 0 0 0;
+        }
+
+        .info { font-size: 12px; color: #999; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="converter-card">
+    <h2>Valyuta Konvertori</h2>
+    
+    <div class="input-group">
+        <label>Summani kiriting (UZS):</label>
+        <input type="number" id="uzsInput" placeholder="Masalan: 100000" oninput="convert()">
+    </div>
+
+    <div class="input-group">
+        <label>Valyutani tanlang:</label>
+        <select id="currencyType" onchange="convert()">
+            <option value="12850">USD (AQSH Dollari)</option>
+            <option value="13800">EUR (Yevro)</option>
+            <option value="135">RUB (Rossiya Rubli)</option>
+            <option value="16300">GBP (Funt Sterling)</option>
+        </select>
+    </div>
+
+    <div class="result-area">
+        <label>Natija:</label>
+        <p id="resultText">0.00</p>
+    </div>
+
+    <p class="info">Kurslar taxminiy ko'rsatilgan. GitHub Daily Project.</p>
+</div>
+
+<script>
+    /* JavaScript qismi */
+    function convert() {
+        const uzsAmount = document.getElementById('uzsInput').value;
+        const rate = document.getElementById('currencyType').value;
+        const resultText = document.getElementById('resultText');
+        const currencyName = document.getElementById('currencyType').options[document.getElementById('currencyType').selectedIndex].text.split(' ')[0];
+
+        if (uzsAmount > 0) {
+            const converted = (uzsAmount / rate).toFixed(2);
+            resultText.innerText = converted + " " + currencyName;
+        } else {
+            resultText.innerText = "0.00";
+        }
+    }
+</script>
+
+</body>
+</html>
